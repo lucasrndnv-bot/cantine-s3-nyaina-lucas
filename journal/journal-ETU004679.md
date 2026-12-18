@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 18/12/2026 | T1: POST /reserver, lecture et enregistrment avec message de resultat | 208487f6907544f3d140b3b48eeb5a0ede12ac47 | | |
 | 18/12/2026 | T1: POST /reserver, lecture et enregistrment avec message de resultat  - correction en utilisant modeles| 1d8be48e986bbc8bb28bcfbe5b0256896fab1069 | N1-01 - N1-09 | |
-| 18/12/2026 | T2: R2 validation des dates | b79ae51c92e703aa1fa9ae497552331a41bbff83 |N1-10 - N1-14 | |
+| 18/12/2026 | T2: R2 validation des dates | b79ae51c92e703aa1fa9ae497552331a41bbff83 | N1-10 - N1-14 | |
 | | | | | |
 | | | | | |
 

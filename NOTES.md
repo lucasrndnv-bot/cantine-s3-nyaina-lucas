@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. Le type des champs peuvent être modifié directement du coté client (dans le navigateur) qui pourrait etre contourner
 2. 
-3. 
+3. Il est necessaire de verifier dans un ordre fixe car la validite des champs precedentes est exiger par les conditions qui en suivent - exemples, si on verifie d'abord le nombre de jour avant le format, cela nous donnerai de probleme
 
 ### Niveau 2
 
