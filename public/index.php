@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use controllers\FormulaireController;
 use modeles\FormulaireModele;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -37,10 +38,16 @@ Flight::route('POST /reserver', function () {
     $montantDefaut = 0;
 
     try{
+        $controller = new FormulaireController();
         $model = new FormulaireModele($pdo);
-        $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
-
-        $resultat = 'Reservation enregistree';
+        $codeRetour = $controller->verifier_R1($pdo, $client, $couvertsParJour, $menu);
+        if($codeRetour !== 0){
+            $resultat = 'Valeur de champ invalide: '.$codeRetour;
+        }
+        else {
+            $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
+            $resultat = 'Reservation enregistree';
+        }
     } catch (\Throwable $th){
         $resultat = $th->getMessage();
     }

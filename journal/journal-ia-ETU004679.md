@@ -13,7 +13,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 18/12/2026 | Github copilot | i have an error again, Class "models\FormulaireModele" not found | modification de composer.json & composer dump-autoload : gardée | oui | |
+| 1 | 18/12/2026 | Github copilot | i have an error again, Class "models\FormulaireModele" not found | modification de composer.json & composer dump-autoload : gardée | oui | 1d8be48e986bbc8bb28bcfbe5b0256896fab1069 |
+| 2 | 18/12/2026 | Gemini | comment enlever espace debut et fin d'un string en php | utiliser `trim()`: gardée | oui | |
 | 2 | | | | | | |
 
 ## Bilan personnel
