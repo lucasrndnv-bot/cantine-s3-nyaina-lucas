@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use controllers\FormulaireController;
 use modeles\FormulaireModele;
+use controllers\Control_Delai_Dispo;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -37,7 +38,11 @@ Flight::route('POST /reserver', function () {
     $satutDefaut = 'confirmee';
     $montantDefaut = 0;
 
+    $type = 'succes';
+
     try{
+
+        
         $controller = new FormulaireController();
         $model = new FormulaireModele($pdo);
         $codeRetour = $controller->verifier_R1($pdo, $client, $couvertsParJour, $menu);
@@ -50,12 +55,20 @@ Flight::route('POST /reserver', function () {
                 $resultat = 'Valeur de champ invalide R2: '.$codeRetour;
             }
             else{
-                $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
-                $resultat = 'Reservation enregistree';
+                $erreur = Control_Delai_Dispo::VDelai($premierJour, $dateJour)?? Control_Delai_Dispo::VDisponibilite($pdo, $premierJour, $dernierJour, (int) $couvertsParJour);
+                if ($erreur !== null) {
+                    throw new \Exception($erreur);
+                }
+                else{
+                    $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
+                    $resultat = 'Reservation enregistree';
+                }
+
             }
         }
     } catch (\Throwable $th){
         $resultat = $th->getMessage();
+        $type = 'erreur';
     }
 
     // ... contrôles, enregistrement ...
@@ -65,7 +78,7 @@ Flight::route('POST /reserver', function () {
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
         'message' => $resultat,        // texte affiché en haut de page
-        'type' => 'succes',       // 'succes' ou 'erreur'
+        'type' => $type,       // 'succes' ou 'erreur'
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => '2026-03-02',
     ]);
