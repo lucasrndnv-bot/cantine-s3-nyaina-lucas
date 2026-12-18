@@ -42,11 +42,17 @@ Flight::route('POST /reserver', function () {
         $model = new FormulaireModele($pdo);
         $codeRetour = $controller->verifier_R1($pdo, $client, $couvertsParJour, $menu);
         if($codeRetour !== 0){
-            $resultat = 'Valeur de champ invalide: '.$codeRetour;
+            $resultat = 'Valeur de champ invalide R1: '.$codeRetour;
         }
         else {
-            $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
-            $resultat = 'Reservation enregistree';
+            $codeRetour = $controller->verifier_R2($premierJour, $dernierJour);
+            if($codeRetour !== 0){
+                $resultat = 'Valeur de champ invalide R2: '.$codeRetour;
+            }
+            else{
+                $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
+                $resultat = 'Reservation enregistree';
+            }
         }
     } catch (\Throwable $th){
         $resultat = $th->getMessage();
