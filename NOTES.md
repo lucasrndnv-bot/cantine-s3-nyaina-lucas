@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | FANOMEZANARINETY Ny Aina Nambinina | ETU004679 | NyAina-ETU004679 |
+| Étudiant B | RANDRIANAIVO Lucas | ETU004809 | lucasrndnv-bot |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/lucasrndnv-bot/cantine-s3-nyaina-lucas.git
 
 ---
 
