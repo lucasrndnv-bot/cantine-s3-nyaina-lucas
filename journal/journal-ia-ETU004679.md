@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 18/12/2026 | Github copilot | i have an error again, Class "models\FormulaireModele" not found | modification de composer.json & composer dump-autoload : gardée | oui | |
 | 2 | | | | | | |
 
 ## Bilan personnel

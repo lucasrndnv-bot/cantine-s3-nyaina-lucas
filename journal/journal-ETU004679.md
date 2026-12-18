@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
+| 18/12/2026 | T1: POST /reserver, lecture et enregistrment avec message de resultat | 208487f6907544f3d140b3b48eeb5a0ede12ac47 | | |
 | | | | | |
 | | | | | |
 

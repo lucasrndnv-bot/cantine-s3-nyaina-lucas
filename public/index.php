@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use modeles\FormulaireModele;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -35,16 +36,14 @@ Flight::route('POST /reserver', function () {
     $satutDefaut = 'confirmee';
     $montantDefaut = 0;
 
-    // client, menu, couverts (par jour), date_debut, date_fin, montant, statut (confirmee ou annulee), date_reservation
-    $sql = 'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, date_reservation, montant, statut) values (:client, :menu, :couverts, :date_debut, :date_fin, :date_reservation, :montant, :statut)';
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':client' => $client, ':menu' => $menu, ':couverts' => $couvertsParJour,
-        ':date_debut' => $premierJour, ':date_fin' => $dernierJour, ':date_reservation' => $dateJour,
-        ':montant' => $montantDefaut, ':statut' => $satutDefaut
-    ]);
+    try{
+        $model = new FormulaireModele($pdo);
+        $model->insertReservation($client, $menu, $couvertsParJour, $premierJour, $dernierJour, $dateJour, $montantDefaut, $satutDefaut);
 
-    $resultat = 'Reservation enregistree';
+        $resultat = 'Reservation enregistree';
+    } catch (\Throwable $th){
+        $resultat = $th->getMessage();
+    }
 
     // ... contrôles, enregistrement ...
 
